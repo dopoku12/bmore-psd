@@ -4,37 +4,35 @@ import CrimeStats from './pages/CrimeStats'
 import NotFound from './pages/NotFound'
 import CallStats from './pages/CallStats';
 
-import { useGet } from './hooks/useGet';
-import memoizeCall from './hooks/memoizeCall';
-import memoizeCrime from './hooks/memoizeCrime';
+import { apiUrl, useGet } from './hooks/useGet';
+import type { CallSummary } from './Types/Gettypes';
 
+const EMPTY_CALL_SUMMARY: CallSummary = {
+  totalCall: 0,
+  len: [],
+  graphData: [],
+};
 
-const App= () =>{
-   const url = 'https://openb-serv.azurewebsites.net/api';
-  const { data, load } = useGet(url); 
-  const { callData,crimeData } = data || {};
-  const cachedCallData = memoizeCall(callData);
-  const cachedCrimeData=memoizeCrime(crimeData)
+const App = () => {
+  const { data: callSummary, isLoading, error, reload } = useGet(
+    apiUrl('calls/summary'),
+    EMPTY_CALL_SUMMARY,
+  );
 
-return (
-   <Router> 
-    <Routes> 
-      <Route path="/" element={<Home load={load} />}> 
-      <Route path='/' 
-      element={
-        <CallStats 
-      data={cachedCallData}/>
-    } 
-      />
-      <Route path="/CrimeStats" 
-      element={
-        <CrimeStats 
-       cachedCrimeData={cachedCrimeData} />
-      } /> 
-      <Route path="*" element={<NotFound />} /> 
-      </Route>
-    </Routes> 
-    </Router> 
-)}
+  return (
+    <Router>
+      <Routes>
+        <Route
+          path="/"
+          element={<Home isLoading={isLoading} error={error} reload={reload} />}
+        >
+          <Route path="/" element={<CallStats data={callSummary} />} />
+          <Route path="/CrimeStats" element={<CrimeStats />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Router>
+  );
+};
 
-export default App
+export default App;

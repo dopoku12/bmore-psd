@@ -2,6 +2,8 @@ import React from 'react';
 import Chart from 'react-apexcharts';
 import { ApexOptions } from 'apexcharts';
 
+import { priorityColors } from '../theme/ThemeProvider';
+
 type CallDataGraphProps = {
   title: string;
   chartType: 'line' | 'area' | 'bar';
@@ -18,6 +20,12 @@ const CallDataGraph: React.FC<CallDataGraphProps> = ({ title, chartType, data })
   const priorities: Array<keyof Omit<CallDataGraphProps['data'][0], 'year'>> = ['High', 'Medium', 'Low', 'Non-Emergency'];
 
   const options: ApexOptions = {
+    colors: [
+      priorityColors.high,
+      priorityColors.medium,
+      priorityColors.low,
+      priorityColors.nonEmergency,
+    ],
     chart: {
       type: chartType,
       height: '100%',

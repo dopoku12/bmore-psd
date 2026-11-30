@@ -14,10 +14,10 @@ const { isOpen, onOpen, onClose } = useDisclosure();
             <ModalOverlay />
             <ModalContent>
               <ModalHeader>Data Information</ModalHeader>
-              <ModalCloseButton color="blue.500" />
+              <ModalCloseButton color="brand.600" />
               <ModalBody>
                 <Box color="black">
-                  Some of the data is incomplete, but the city of Baltimore is working hard to provide more publicly available data. For more information, visit <Link href="https://data.baltimorecity.gov/" color="blue.500" isExternal>Open Baltimore</Link>.
+                  Some of the data is incomplete, but the city of Baltimore is working hard to provide more publicly available data. For more information, visit <Link href="https://data.baltimorecity.gov/" color="brand.600" isExternal>Open Baltimore</Link>.
                 </Box>
               </ModalBody>
               <ModalFooter>
