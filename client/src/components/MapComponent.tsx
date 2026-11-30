@@ -3,6 +3,7 @@ import L from 'leaflet';
 import { useEffect, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import './MapComponent.css';
 
 import type { CrimeHotspot, CrimeMapPoint } from '../Types/Gettypes';
 
@@ -87,6 +88,7 @@ const MapComponent = ({ points, hotspots, selectedCrime, viewMode, onSelectCrime
         zoom={12}
         maxBounds={BALTIMORE_BOUNDS}
         maxBoundsViscosity={0.9}
+        className="crime-map"
         style={{
           height: 'min(82vh, 820px)',
           minHeight: '620px',
