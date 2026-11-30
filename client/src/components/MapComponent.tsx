@@ -1,6 +1,6 @@
 import { Box, Flex, Text } from '@chakra-ui/react';
 import L from 'leaflet';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -37,11 +37,21 @@ const MapViewport = ({
   points,
   hotspots,
   selectedCrime,
+  selectedHotspot,
   viewMode,
-}: Pick<Props, 'points' | 'hotspots' | 'selectedCrime' | 'viewMode'>) => {
+}: Pick<Props, 'points' | 'hotspots' | 'selectedCrime' | 'viewMode'> & {
+  selectedHotspot: CrimeHotspot | null;
+}) => {
   const map = useMap();
 
   useEffect(() => {
+    if (viewMode === 'heatmap' && selectedHotspot) {
+      map.flyTo([selectedHotspot.Latitude, selectedHotspot.Longitude], 17, {
+        duration: 0.7,
+      });
+      return;
+    }
+
     if (selectedCrime) {
       map.flyTo([selectedCrime.Latitude, selectedCrime.Longitude], 17, { duration: 0.7 });
       return;
@@ -57,13 +67,18 @@ const MapViewport = ({
     } else {
       map.fitBounds(BALTIMORE_BOUNDS, { padding: [24, 24], maxZoom: 12 });
     }
-  }, [hotspots, map, points, selectedCrime, viewMode]);
+  }, [hotspots, map, points, selectedCrime, selectedHotspot, viewMode]);
 
   return null;
 };
 
 const MapComponent = ({ points, hotspots, selectedCrime, viewMode, onSelectCrime }: Props) => {
+  const [selectedHotspot, setSelectedHotspot] = useState<CrimeHotspot | null>(null);
   const maxCount = Math.max(1, ...hotspots.map((hotspot) => hotspot.count));
+
+  useEffect(() => {
+    setSelectedHotspot(null);
+  }, [selectedCrime, viewMode]);
 
   return (
     <Box>
@@ -84,6 +99,7 @@ const MapComponent = ({ points, hotspots, selectedCrime, viewMode, onSelectCrime
           points={points}
           hotspots={hotspots}
           selectedCrime={selectedCrime}
+          selectedHotspot={selectedHotspot}
           viewMode={viewMode}
         />
         <TileLayer
@@ -104,6 +120,9 @@ const MapComponent = ({ points, hotspots, selectedCrime, viewMode, onSelectCrime
                     fillColor: color,
                     fillOpacity: 0.45,
                     weight: 0.5,
+                  }}
+                  eventHandlers={{
+                    click: () => setSelectedHotspot(hotspot),
                   }}
                 >
                   <Tooltip>

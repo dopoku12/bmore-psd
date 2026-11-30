@@ -26,8 +26,8 @@ const App = () => {
           path="/"
           element={<Home isLoading={isLoading} error={error} reload={reload} />}
         >
-          <Route path="/" element={<CallStats data={callSummary} />} />
-          <Route path="/CrimeStats" element={<CrimeStats />} />
+          <Route index element={<CallStats data={callSummary} />} />
+          <Route path="CrimeStats" element={<CrimeStats />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
