@@ -2,9 +2,9 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from server.call_logic import get_context_page
-from server.crime_logic import build_map_index, get_map_data, get_page, normalize_crime
-from server.main import app
+from services.call_logic import get_context_page
+from services.crime_logic import build_map_index, get_map_data, get_page, normalize_crime
+from main import app
 
 
 def timestamp(value):

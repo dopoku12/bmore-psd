@@ -1,9 +1,5 @@
 from collections import defaultdict
-
-if __package__:
-    from .date_utils import format_utc_timestamp, record_date, record_year
-else:
-    from date_utils import format_utc_timestamp, record_date, record_year
+from services.date_utils import format_utc_timestamp, record_date, record_year
 
 CRIME_FIELDS = (
     'CrimeDateTime',

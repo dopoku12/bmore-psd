@@ -1,10 +1,6 @@
 from collections import defaultdict
 from datetime import date as date_type
-
-if __package__:
-    from .date_utils import format_utc_timestamp, record_date, record_year, to_timestamp
-else:
-    from date_utils import format_utc_timestamp, record_date, record_year, to_timestamp
+from services.date_utils import format_utc_timestamp, record_date, record_year, to_timestamp
 
 PRIORITIES = ('High', 'Medium', 'Low', 'Non-Emergency')
 FILTER_COLUMNS = ('priority', 'Neighborhood', 'PoliceDistrict', 'ZIPCode')

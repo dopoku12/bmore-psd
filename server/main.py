@@ -2,27 +2,21 @@ from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, send_from_directory
 from flask_cors import CORS
+from services import call_logic, crime_logic, data_service
 
-if __package__:
-    from . import call_logic, crime_logic, data_service
-else:
-    import call_logic
-    import crime_logic
-    import data_service
-
-FRONTEND_DIR = Path(__file__).resolve().parent / 'dist'
-app = Flask(__name__, static_folder=None)
+# FRONTEND_DIR = Path(__file__).resolve().parent / 'dist'
+app = Flask(__name__)
 CORS(app)
 
 
-@app.route('/', defaults={'path': ''})
-@app.route('/<path:path>')
-def serve_frontend(path):
-    if path == 'api' or path.startswith('api/'):
-        abort(404)
-    if path and Path(path).suffix:
-        return send_from_directory(FRONTEND_DIR, path)
-    return send_from_directory(FRONTEND_DIR, 'index.html')
+# @app.route('/', defaults={'path': ''})
+# @app.route('/<path:path>')
+# def serve_frontend(path):
+#     if path == 'api' or path.startswith('api/'):
+#         abort(404)
+#     if path and Path(path).suffix:
+#         return send_from_directory(FRONTEND_DIR, path)
+#     return send_from_directory(FRONTEND_DIR, 'index.html')
 
 
 def _api_response(build_response, get_data):
