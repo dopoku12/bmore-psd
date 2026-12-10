@@ -18,7 +18,13 @@ type Props = {
 
 const Home = ({ isLoading, error, reload }: Props) => {
   return (
-    <Box bg="#f6f4ef" color="#243330" minH="100vh" p={5}>
+    <Box
+      bg="#f6f4ef"
+      color="#243330"
+      minH="100vh"
+      px={{ base: 2, sm: 4, lg: 6 }}
+      py={{ base: 2, sm: 4, lg: 5 }}
+    >
       {isLoading ? (
         <Box display="flex" justifyContent="center" alignItems="center" minH="100vh">
           <Spinner size="xl" color="brand.600" />

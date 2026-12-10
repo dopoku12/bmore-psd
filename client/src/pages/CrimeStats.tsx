@@ -59,7 +59,7 @@ const CrimeStats = () => {
   };
 
   return (
-    <Box as="main" maxW="1440px" mx="auto" px={{ base: 0, md: 2 }} py={{ base: 6, md: 10 }}>
+    <Box as="main" w="full" maxW="none" px={{ base: 0, md: 2 }} py={{ base: 4, md: 10 }}>
       <CrimeDataTable
         title="Crime data"
         onSelectCrime={selectCrime}

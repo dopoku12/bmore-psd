@@ -21,9 +21,17 @@ const Nav = () => {
         colorScheme="brand"
         variant="line"
       >
-        <TabList>
+        <TabList overflowX="auto" flexWrap="nowrap">
           {pages.map((page, id) => (
-            <Tab key={id} as={Link} to={page.link}>
+            <Tab
+              key={id}
+              as={Link}
+              to={page.link}
+              flexShrink={0}
+              whiteSpace="nowrap"
+              fontSize={{ base: 'xs', sm: 'sm' }}
+              px={{ base: 3, sm: 4 }}
+            >
               {page.name}
             </Tab>
           ))}

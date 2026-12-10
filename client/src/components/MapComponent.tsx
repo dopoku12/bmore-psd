@@ -91,7 +91,7 @@ const MapComponent = ({ points, hotspots, selectedCrime, viewMode, onSelectCrime
         className="crime-map"
         style={{
           height: 'min(82vh, 820px)',
-          minHeight: '620px',
+          minHeight: 'clamp(360px, 60vh, 620px)',
           width: '100%',
           borderRadius: '12px',
           overflow: 'hidden',
